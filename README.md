@@ -8,7 +8,7 @@
 ![Language](https://img.shields.io/badge/Language-ID%20%2F%20EN-10B981?style=flat-square)
 ![Recorder](https://img.shields.io/badge/Recorder-MediaRecorder%20WebM%20%2B%20EBML-F43F5E?style=flat-square)
 
-![CERN 3D Simulator Preview: Complex mode with the Daylight Diorama](./complex.png)
+![CERN 3D Simulator Preview: Complex mode with the Daylight Diorama](./assets/complex.png)
 
 An interactive, **zero-build single-file HTML/WebGL2** 3D exploration and relativistic particle physics simulator spanning the entire CERN Meyrin/Prévessin complex, underground experimental caverns, the **AD + ELENA Antimatter Factory**, non-LHC physics mini-labs (**AWAKE**, **ISOLDE**, **n_TOF**), and real-time collision reconstruction inside both cylindrical (**CMS/ATLAS/ALICE**) and forward-spectrometer (**LHCb**) detectors.
 
@@ -19,9 +19,9 @@ An interactive, **zero-build single-file HTML/WebGL2** 3D exploration and relati
 
 ## 🖼️ Visual Showcase
 
-| Antimatter Factory (AD / ELENA / ALPHA) | Detector (Truth vs Reco, Pb-Pb QGP) |
+| Antimatter Factory (AD / ELENA / ALPHA) | Detector (Truth vs Reco, Pb-Pb FCC QGP) |
 | :---: | :---: |
-| ![Antimatter Factory mode with AD, ELENA, and the ALPHA Penning Trap](./antimatter.png) | ![Detector mode with Pb-Pb QGP event in Reco view](./detector.png) |
+| ![Antimatter Factory mode with AD, ELENA, and the ALPHA Penning Trap](./assets/antimatter.png) | ![Detector mode with Pb-Pb FCC QGP event in Reco view](./assets/detector.png) |
 
 ---
 
