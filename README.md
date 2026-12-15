@@ -13,7 +13,7 @@
 An interactive, **zero-build single-file HTML/WebGL2** 3D exploration and relativistic particle physics simulator spanning the entire CERN Meyrin/Prévessin complex, underground experimental caverns, the **AD + ELENA Antimatter Factory**, non-LHC physics mini-labs (**AWAKE**, **ISOLDE**, **n_TOF**), and real-time collision reconstruction inside both cylindrical (**CMS/ATLAS/ALICE**) and forward-spectrometer (**LHCb**) detectors.
 
 > 🌐 **Live Demo (GitHub Pages):**  
-> 🚀 **[Launch Simulator Live](https://kenzohikari.github.io/cern-3d-accelerator-simulator/)** *(runs directly in any WebGL2 browser, no installation required)*
+> 🚀 **[Launch Simulator Live](https://kenzohikari.github.io/3d-cern-accelerator-simulator/)** *(runs directly in any WebGL2 browser, no installation required)*
 
 ---
 
