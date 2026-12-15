@@ -1,6 +1,6 @@
 # ⚛️ 3D Particle Accelerator & CERN/FCC Collision Simulator (WebGL2)
 
-[![Live Demo](https://img.shields.io/badge/Live%20Demo-GitHub%20Pages-0A84FF?style=flat-square&logo=github)](https://kenzohikari.github.io/cern-3d-accelerator-simulator/)
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-GitHub%20Pages-0A84FF?style=flat-square&logo=github)](https://kenzohikari.github.io/3d-cern-accelerator-simulator/)
 ![Three.js](https://img.shields.io/badge/Three.js-v0.165.0-111827?style=flat-square&logo=threedotjs&logoColor=white)
 ![WebGL2](https://img.shields.io/badge/WebGL2-MSAA%204x%20%2B%20SSAA%202x%20%2B%20SMAA-0284C7?style=flat-square&logo=webgl&logoColor=white)
 ![Zero Build](https://img.shields.io/badge/Zero--Build-Single%20HTML-6366F1?style=flat-square&logo=html5&logoColor=white)
