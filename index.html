@@ -8968,10 +8968,12 @@
           ctx.fill();
         }
 
-        // Surfing witness electron bunch riding the accelerating wake trough!
-        const eu = (t * 0.42 + 0.06) % 1.0;
-        const ex = eu * (W + 30) - 15;
-        const ey = midY + Math.sin(ex * kWave - phase) * 4;
+        // Surfing witness electron bunch locked onto the accelerating wake slope!
+        const period = (2 * Math.PI) / kWave;
+        const wrapW = Math.max(1, Math.floor((W + 24) / period)) * period;
+        const ex = (((t * 7.5 + 1.05) / kWave) % wrapW) - 8;
+        const eEnv = Math.min(1, Math.max(0, ex) / 55) * (0.72 + 0.28 * Math.sin(ex * 0.025));
+        const ey = midY + Math.sin(ex * kWave - phase) * (16 + gradGVm * 8.5) * eEnv;
         ctx.save();
         ctx.fillStyle = '#34D399';
         ctx.shadowColor = '#34D399';
@@ -8987,7 +8989,7 @@
         ctx.fillText(`Rb Plasma 10m • λp=${lambdaMm.toFixed(2)}mm`, 6, 12);
         ctx.fillStyle = '#34D399';
         ctx.textAlign = 'right';
-        ctx.fillText(`Ez ≈ ${gradGVm.toFixed(2)} GV/m`, W - 6, 12);
+        ctx.fillText(`Peak Ez ≈ ${gradGVm.toFixed(2)} GV/m`, W - 6, 12);
         ctx.textAlign = 'left';
         ctx.fillStyle = '#94A3B8';
         ctx.fillText('400 GeV p⁺ micro-bunches → surfing e⁻', 6, H - 6);
@@ -9049,6 +9051,12 @@
           ctx.quadraticCurveTo(magX, tgtY, isSel ? W - 4 : slitX - 2, endY);
           ctx.stroke();
 
+          ctx.font = '600 8px ui-monospace, monospace';
+          ctx.fillStyle = isSel ? '#34D399' : 'rgba(148, 163, 184, 0.72)';
+          ctx.textAlign = 'right';
+          ctx.fillText(item.sym, isSel ? W - 4 : slitX - 5, isSel ? endY - 5 : endY + 2.5);
+          ctx.textAlign = 'left';
+
           if (isSel) {
             for (let k = 0; k < 4; k++) {
               const u = (t * 0.75 + k / 4) % 1;
@@ -9063,7 +9071,7 @@
 
         ctx.fillStyle = '#E2E8F0';
         ctx.font = '700 9px ui-monospace, monospace';
-        ctx.fillText(`UCx → Dipole B(m/q)`, 6, 12);
+        ctx.fillText(`UCx → Dipole B(m/q, q=+1)`, 6, 12);
         ctx.fillStyle = '#34D399';
         ctx.textAlign = 'right';
         ctx.fillText(`${iso.sym} (A=${iso.A}, T½=${iso.hl})`, W - 6, 12);
@@ -9139,13 +9147,17 @@
 
         ctx.fillStyle = '#E2E8F0';
         ctx.font = '700 9px ui-monospace, monospace';
-        ctx.fillText(isEar1 ? 'EAR1 • L=185 m (ΔE/E ~ 10⁻³)' : 'EAR2 • L=20 m (30× Flux)', 6, 12);
+        ctx.fillText(isEar1 ? 'EAR1 • L=185 m (ΔE/E ~ 10⁻³)' : 'EAR2 • L=20 m (~30× Flux)', 6, 12);
         ctx.fillStyle = '#FBBF24';
         ctx.textAlign = 'right';
-        ctx.fillText('σ(n,γ) meV → GeV', W - 6, 12);
-        ctx.textAlign = 'left';
+        ctx.fillText('σ(n,γ) GeV → meV', W - 6, 12);
+        ctx.font = '600 7.5px ui-monospace, monospace';
         ctx.fillStyle = '#94A3B8';
-        ctx.fillText('20 GeV p⁺ → Pb Target → TOF Neutrons', 6, H - 4);
+        ctx.fillText('meV', W - 6, baseY - 3);
+        ctx.textAlign = 'left';
+        ctx.fillText('MeV', 6, baseY - 3);
+        ctx.font = '700 9px ui-monospace, monospace';
+        ctx.fillText('20 GeV/c p⁺ → Pb Target → TOF Neutrons', 6, H - 4);
       }
     }
 
@@ -14122,9 +14134,10 @@
                 <span id="val-awake-ne" class="val">${branchMiniLab.awakeNe.toFixed(1)}×10¹⁴ cm⁻³</span>
               </div>
               <input id="slider-awake-ne" type="range" min="1.0" max="10.0" step="0.5" value="${branchMiniLab.awakeNe.toFixed(1)}" />
-              <div class="telemetry-grid">
+              <div class="telemetry-grid" style="grid-template-columns:repeat(3,1fr);">
                 <div class="tel-cell"><span>λp (Plasma)</span><strong id="val-awake-lam">${m.lambdaMm.toFixed(2)} mm</strong></div>
-                <div class="tel-cell"><span>Gradien Ez</span><strong id="val-awake-ez">${m.gradGVm.toFixed(2)} GV/m</strong></div>
+                <div class="tel-cell"><span>${currentLang === 'id' ? 'Puncak Ez' : 'Peak Ez'}</span><strong id="val-awake-ez">${m.gradGVm.toFixed(2)} GV/m</strong></div>
+                <div class="tel-cell"><span>ΔE (10 m)</span><strong id="val-awake-egain">~${m.eGainGeV.toFixed(1)} GeV</strong></div>
               </div>
             </div>
           </div>`;
@@ -14156,7 +14169,7 @@
               <div class="slider-meta"><span>${dict.lblNtofArea}</span></div>
               <div class="chip-wrap" id="ntof-area-chips">
                 <button type="button" class="chip${branchMiniLab.ntofArea === 'ear1' ? ' active' : ''}" data-ntof-area="ear1">EAR1 (185 m • Hi-Res)</button>
-                <button type="button" class="chip${branchMiniLab.ntofArea === 'ear2' ? ' active' : ''}" data-ntof-area="ear2">EAR2 (20 m • 30× Flux)</button>
+                <button type="button" class="chip${branchMiniLab.ntofArea === 'ear2' ? ' active' : ''}" data-ntof-area="ear2">EAR2 (20 m • ~30× Flux)</button>
               </div>
             </div>
           </div>`;
@@ -14190,9 +14203,11 @@
             const vNe = document.getElementById('val-awake-ne');
             const vLam = document.getElementById('val-awake-lam');
             const vEz = document.getElementById('val-awake-ez');
+            const vGain = document.getElementById('val-awake-egain');
             if (vNe) vNe.textContent = `${branchMiniLab.awakeNe.toFixed(1)}×10¹⁴ cm⁻³`;
             if (vLam) vLam.textContent = `${m.lambdaMm.toFixed(2)} mm`;
             if (vEz) vEz.textContent = `${m.gradGVm.toFixed(2)} GV/m`;
+            if (vGain) vGain.textContent = `~${m.eGainGeV.toFixed(1)} GeV`;
             requestRender(60);
           });
         } else if (fac.id === 'isolde') {
@@ -14350,7 +14365,10 @@
     }
 
     document.querySelectorAll('#cv-site-grid .preset-card').forEach((card) => {
-      card.addEventListener('click', () => openCavernSite(card.dataset.cvSite));
+      card.addEventListener('click', () => {
+        openCavernSite(card.dataset.cvSite);
+        collapseDrawerOnMobile();
+      });
     });
 
     sliderCvCrane.addEventListener('input', () => {
@@ -14570,6 +14588,7 @@
         else if (idx === 1) moveAntimatterCamera('hall');
         else if (idx === 2) moveAntimatterCamera('elena');
         else moveAntimatterCamera('trap');
+        collapseDrawerOnMobile();
       });
     });
 
@@ -14756,6 +14775,7 @@
           complexHub.selectFacility('alice');
         }
         requestRender(700);
+        collapseDrawerOnMobile();
       });
     });
 
@@ -14783,6 +14803,7 @@
             if (layChip) layChip.classList.add('active');
           }
           complexHub.selectFacility(fid);
+          collapseDrawerOnMobile();
         }
       });
     });
